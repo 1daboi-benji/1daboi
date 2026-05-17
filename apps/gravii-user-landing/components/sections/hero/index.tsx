@@ -1,6 +1,12 @@
 'use client'
 
-import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react'
+import {
+  type CSSProperties,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+} from 'react'
 import { Link } from '@/components/ui/link'
 import s from './hero.module.css'
 import { HeroBackground } from './hero-background'
@@ -49,7 +55,9 @@ function MousePointerIcon() {
 }
 
 export function Hero() {
-  const [splashPhase, setSplashPhase] = useState<'visible' | 'leaving' | 'hidden'>('visible')
+  const [splashPhase, setSplashPhase] = useState<
+    'visible' | 'leaving' | 'hidden'
+  >('visible')
   const splashPhaseRef = useRef<'visible' | 'leaving' | 'hidden'>('visible')
   const hasSettledRef = useRef(false)
   const exitTimerRef = useRef<number>(0)
@@ -127,7 +135,10 @@ export function Hero() {
           <span className={s.line}>Live</span>
           <span className={`${s.line} ${s.lineOffset}`}>differently</span>
         </h1>
-        <p className={s.subtitle}>
+        <p
+          className={s.subtitle}
+          data-glitch={'"WE\'VE BURNT THE OLD PLAYBOOK"'}
+        >
           &quot;WE&apos;VE BURNT THE OLD PLAYBOOK&quot;
         </p>
         <Link href="#waitlist" className={s.ctaButton}>

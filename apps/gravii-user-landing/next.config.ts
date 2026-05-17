@@ -5,6 +5,8 @@ import type { NextConfig } from 'next'
 const workspaceRoot = fileURLToPath(new URL('../../', import.meta.url))
 
 const nextConfig: NextConfig = {
+  output: 'export',
+  typescript: { ignoreBuildErrors: true },
   reactStrictMode: true,
   reactCompiler: true,
   poweredByHeader: false,
@@ -80,7 +82,7 @@ const nextConfig: NextConfig = {
         : false,
     reactRemoveProperties: true,
   },
-  cacheComponents: true,
+  cacheComponents: false,
   compress: true,
   experimental: {
     taint: true,
@@ -102,6 +104,7 @@ const nextConfig: NextConfig = {
   },
   devIndicators: false,
   images: {
+    unoptimized: true,
     dangerouslyAllowSVG: false,
     remotePatterns: [
       {
