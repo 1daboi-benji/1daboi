@@ -1,0 +1,125 @@
+/* GLOBAL CSS FILE - Contains global styles that shouldn't be reset */
+
+html {
+  --global-font-family: var(--gravii-font-ui);
+  --global-font-weight: 500;
+  --global-letter-spacing: 0em;
+  --global-font-style: normal;
+  --scrollbar-gutter: 0px;
+  scrollbar-gutter: stable; /* This is needed to prevent the scrollbar from jumping */
+
+  &.lenis-stopped {
+    --scrollbar-gutter: var(--scrollbar-width);
+  }
+}
+
+* {
+  scrollbar-width: thin;
+}
+
+html.overflow-hidden {
+  overflow: hidden;
+  touch-action: none;
+}
+
+body {
+  min-height: 100vh;
+  overscroll-behavior: none;
+  background:
+    radial-gradient(circle at 10% 8%, rgb(244 210 58 / 12%), transparent 24%),
+    radial-gradient(circle at 88% 10%, rgb(90 169 255 / 10%), transparent 26%),
+    linear-gradient(180deg, var(--gravii-paper) 0%, var(--gravii-canvas) 58%, var(--gravii-canvas-dim) 100%);
+  color: var(--gravii-ink);
+  display: flex;
+  flex-direction: column;
+  font-family: var(--global-font-family);
+  font-weight: var(--global-font-weight);
+  font-style: var(--global-font-style);
+  letter-spacing: var(--global-letter-spacing);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body [class],
+body b,
+body button,
+body em,
+body i,
+body input,
+body option,
+body select,
+body strong,
+body textarea {
+  font-family: inherit;
+  font-weight: inherit;
+  font-style: inherit;
+  letter-spacing: inherit;
+}
+
+body button,
+body input,
+body option,
+body select,
+body textarea {
+  font: inherit;
+  letter-spacing: inherit;
+}
+
+/* Selection styling */
+*::selection {
+  background-color: var(--gravii-ink);
+  color: var(--gravii-paper);
+}
+
+/* SVG icon colors */
+svg.icon {
+  path[fill],
+  rect[fill],
+  circle[fill] {
+    fill: currentColor;
+  }
+  path[stroke],
+  rect[stroke],
+  circle[stroke] {
+    stroke: currentColor;
+  }
+}
+
+/* Hover states */
+.link {
+  @media (--hover) {
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+/* Focus states */
+*:focus-visible {
+  outline: 2px solid var(--color-contrast);
+}
+
+html.scrollbar-grabbing,
+img {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  -o-user-select: none;
+  user-select: none;
+}
+
+button {
+  cursor: pointer;
+  /* Fix vertical text centering by trimming font metric space */
+  text-box-trim: both;
+  text-box-edge: cap alphabetic;
+  user-select: none;
+}
+
+html.screenshot {
+  *:not(:has(canvas), canvas, :has(#orchestra), #orchestra, #orchestra *) {
+    /* biome-ignore lint: it's all good */
+    opacity: 0 !important;
+  }
+}

@@ -1,0 +1,85 @@
+.section {
+  position: relative;
+  width: 100%;
+  border-top: 1px solid var(--ed-line);
+  background: var(--gravii-paper);
+  padding: clamp(40px, 6vh, 64px) clamp(24px, 6vw, 96px);
+}
+
+.inner {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: clamp(24px, 4vw, 64px);
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.left {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.brand {
+  font-family: var(--gravii-font-heading);
+  font-size: var(--ed-text-pull);
+  font-weight: 600;
+  letter-spacing: var(--ed-tracking-pull);
+  color: var(--gravii-ink);
+}
+
+.signature {
+  font-family: var(--gravii-font-heading);
+  font-size: var(--ed-text-caption);
+  font-weight: 500;
+  letter-spacing: var(--ed-tracking-body);
+  color: var(--gravii-ink-muted);
+}
+
+.right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.3rem;
+  font-family: var(--gravii-font-mono);
+  font-size: var(--ed-text-caption);
+  letter-spacing: var(--ed-tracking-mono);
+  text-transform: uppercase;
+  color: var(--gravii-ink-soft);
+}
+
+.row {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.link {
+  color: var(--gravii-ink);
+  text-decoration: none;
+  transition: color 180ms ease;
+}
+
+.link:hover {
+  color: var(--ed-accent-passport);
+}
+
+.muted {
+  color: var(--gravii-ink-soft);
+}
+
+.dot {
+  color: var(--gravii-ink-soft);
+}
+
+@media (width <= 640px) {
+  .inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.25rem;
+  }
+  .right {
+    align-items: flex-start;
+  }
+}
